@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kripto Radar – YouTube izni</title>
+<style>body{font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1b1f24}
+.kod{font:16px/1.4 ui-monospace,Menlo,monospace;background:#f3f4f2;border:2px solid #0b6e4f;border-radius:10px;padding:16px;word-break:break-all}
+button,a.b{display:inline-block;margin-top:14px;background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;text-decoration:none;cursor:pointer}
+.hata{color:#b3261e}</style></head><body>
+<h1>Kripto Radar – YouTube izni</h1>
+<div id="icerik"></div>
+<script>
+const p=new URLSearchParams(location.search), kod=p.get('code'), hata=p.get('error'), el=document.getElementById('icerik');
+if(kod){
+  el.innerHTML='<p><b>İzin verildi.</b> Aşağıdaki kodu kopyala ve GitHub sayfasında <b>Secret</b> kutusuna yapıştır. Kod 10 dakika geçerli.</p><div class="kod" id="k"></div><button id="kop">Kodu kopyala</button> <a class="b" href="https://github.com/baranb/kripto-radar/settings/secrets/actions/new" target="_blank">GitHub sayfasını aç</a><p>GitHub\'da <b>Name</b> kutusuna <b>YT_AUTH_CODE</b> yaz.</p>';
+  document.getElementById('k').textContent=kod;
+  document.getElementById('kop').onclick=async()=>{try{await navigator.clipboard.writeText(kod);document.getElementById('kop').textContent='Kopyalandı ✓'}catch(e){getSelection().selectAllChildren(document.getElementById('k'))}};
+}else if(hata){el.innerHTML='<p class="hata">İzin verilmedi: '+hata.replace(/[<>&]/g,'')+'</p>';}
+else{el.innerHTML='<p>Bu sayfa Kripto Radar\'ın kendi YouTube kanalına video yükleme izni için kullanılır.</p>';}
+</script></body></html>
